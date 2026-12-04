@@ -17,3 +17,9 @@ How to Run Locally
 1. Install Python dependencies:
    ```bash
    pip install fastapi uvicorn
+ 
+ ## Running the API and Tests
+
+### 1. Start the FastAPI Server
+```powershell
+python -m uvicorn app:app --host 127.0.0.1 --port 8000 --reload
