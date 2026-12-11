@@ -8,6 +8,21 @@ This project is a mock network device status monitor built with Python and FastA
 - `postman/Network Device Monitor API Tests.postman_collection.json` — Postman tests that check health endpoints, device data, error responses, and status updates.
 - `tests/test_ui.py` — Playwright and pytest browser tests that open the page, filter devices, and change an offline device to online.
 - `.github/workflows/qa.yml` — GitHub Actions setup that runs your Newman and pytest tests automatically when you push changes to `main`.
+## Project Structure
+
+```text
+network-qa-automation-suite/
+├── .github/
+│   └── workflows/
+│       └── qa.yml                                              # GitHub Actions CI workflow (Newman + pytest)
+├── postman/
+│   └── Network Device Monitor API Tests.postman_collection.json # Postman API test collection
+├── tests/
+│   └── test_ui.py                                              # Playwright + pytest browser UI tests
+├── .gitignore                                                  # Git ignore rules for Python, pytest, and venv
+├── app.py                                                      # FastAPI backend and HTML device dashboard
+└── README.md                                                   # Project documentation
+```
 
 ## What You Need Before Starting
 
