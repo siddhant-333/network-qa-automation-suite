@@ -1,0 +1,53 @@
+﻿name: QA Automation Suite
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  api-and-ui-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Python dependencies and Playwright Chromium
+        run: |
+          python -m pip install --upgrade pip
+          pip install fastapi uvicorn pytest playwright pytest-playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Install Newman CLI
+        run: npm install -g newman
+
+      - name: Run Newman API tests
+        run: |
+          uvicorn app:app --host 127.0.0.1 --port 8000 &
+          SERVER_PID=$!
+          sleep 3
+          newman run "postman/Network Device Monitor API Tests.postman_collection.json"
+          NEWMAN_EXIT=True
+          kill  || true
+          exit 
+
+      - name: Run Playwright UI tests
+        run: |
+          uvicorn app:app --host 127.0.0.1 --port 8000 &
+          SERVER_PID=$!
+          sleep 3
+          pytest tests/test_ui.py -v
+          PYTEST_EXIT=True
+          kill  || true
+          exit 
