@@ -1,23 +1,21 @@
-import re
-from playwright.sync_api import Playwright, sync_playwright, expect
+from playwright.sync_api import Page, expect
+
+BASE_URL = "http://127.0.0.1:8000/"
 
 
-def run(playwright: Playwright) -> None:
-    browser = playwright.chromium.launch(headless=False)
-    context = browser.new_context()
-    page = context.new_page()
-    page.goto("http://127.0.0.1:8000/")
+def test_dashboard_filter_and_set_online(page: Page) -> None:
+    page.goto(BASE_URL)
+
     page.get_by_label("Filter by Status:").select_option("Online")
+    expect(page.get_by_text("core-router-ott-01")).to_be_visible()
+
     page.get_by_label("Filter by Status:").select_option("All")
+    expect(page.get_by_test_id("status-dev-3")).to_be_visible()
+
     page.get_by_label("Filter by Status:").select_option("Offline")
+    expect(page.get_by_text("edge-fw-ott-03")).to_be_visible()
+
     page.get_by_test_id("btn-online-dev-3").click()
+
     page.get_by_label("Filter by Status:").select_option("All")
-    page.close()
-
-    # ---------------------
-    context.close()
-    browser.close()
-
-
-with sync_playwright() as playwright:
-    run(playwright)
+    expect(page.get_by_test_id("status-dev-3")).to_have_text("Online")
